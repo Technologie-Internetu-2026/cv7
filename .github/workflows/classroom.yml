@@ -1,0 +1,46 @@
+name: GitHub Classroom Workflow
+
+on: [push]
+
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+jobs:
+  build:
+    name: Autograding cv07
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Dôležité pre kontrolu počtu commitov (úloha 8.11)
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo, pdo_mysql
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run cv07 Autograder
+        id: test_cv07
+        uses: classroom-resources/autograding-command-reader@v1
+        with:
+          test-name: "Kontrola zadania cv07 (PHP + PDO + Git)"
+          command: "python3 .github/classroom/test_cv07.py"
+          timeout: 10
+          max-score: 100
+
+      - name: Autograding Reporter
+        uses: classroom-resources/autograding-grading-reporter@v1
+        env:
+          TEST_CV07_RESULTS: "${{steps.test_cv07.outputs.result}}"
+        with:
+          runners: test_cv07
