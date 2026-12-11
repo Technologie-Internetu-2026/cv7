@@ -31,7 +31,7 @@ jobs:
 
       - name: Run cv07 Autograder
         id: test_cv07
-        uses: classroom-resources/autograding-command-reader@v1
+        uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: "Kontrola zadania cv07 (PHP + PDO + Git)"
           command: "python3 .github/classroom/test_cv07.py"
