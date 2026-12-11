@@ -1,0 +1,2 @@
+<?php // ROLA: obsah úvodnej stránky bez spoločnej navigácie. ?>
+<section class="row g-4 align-items-center"><div class="col-lg-7"><p class="eyebrow">Dáta · modely · rozhodnutia</p><h2 class="h3">Predikcie pomáhajú plánovať, nie veštiť.</h2><p>Aplikácia eviduje predikčné behy, ich kategórie a štítky. Výsledky možno porovnať so skutočnými hodnotami a vyhodnotiť chybu.</p><a class="btn btn-dark" href="predictions.php">Zobraziť predikcie</a></div><div class="col-lg-5"><img class="img-fluid hero-image" src="img/obrazok.jpg" alt="Ilustrovaný portrét autora"></div></section>

@@ -1,0 +1,5 @@
+/* Vlastné farby dopĺňajú rozloženie zabezpečené Bootstrapom. */
+body { padding-top: 4.5rem; color: #20302b; background: #f3f5ef; font-family: Georgia, "Times New Roman", serif; }
+.site-nav, .site-footer { color: #fff; background: #193c3a; }
+.eyebrow { color: #a34a2b; font: 700 0.75rem Arial, sans-serif; text-transform: uppercase; }
+.hero-image { max-height: 340px; object-fit: cover; border: 8px solid #d6e5dc; }
